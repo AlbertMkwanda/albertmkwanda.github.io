@@ -6,7 +6,6 @@ const fallbackRepositories = [
   { name: "university-admission-expert-system", description: null, language: "Python" },
   { name: "firewall-configuration-and-testing", description: null, language: "PowerShell" },
   { name: "bug-free-palm-tree", description: "A mobile money transaction fraud detection application", language: "Python" },
-  { name: "madvnet-flask", description: null, language: "Python" },
   { name: "madvnet", description: "ML Code", language: "Jupyter Notebook" },
   { name: "JS-Programming-2331351001-AlbertMkwanda", description: "Class assignment for Web Technologies", language: "Jupyter Notebook" },
   { name: "lendhub", description: "Lendhub mobile app", language: "TypeScript" },
@@ -164,7 +163,7 @@ async function loadRepositories() {
     if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
 
     const data = await response.json();
-    repositories = data.filter((repository) => !repository.private);
+    repositories = data.filter((repository) => !repository.private && repository.name !== "madvnet-flask");
     repoStatus.textContent = "Live from GitHub";
   } catch {
     repositories = fallbackRepositories;
